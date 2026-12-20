@@ -1,0 +1,645 @@
+@import "tailwindcss";
+
+@theme {
+  --color-blush-bg: #F4EBDD;
+  --color-blush-soft: #EDE0CC;
+  --color-blush-card: #FFFDF9;
+  --color-berry: #C92A57;
+  --color-berry-dark: #9D1D43;
+  --color-plum: #3B1528;
+  --color-plum-deep: #240B18;
+  --color-gold: #C98A28;
+  --color-gold-light: #E6B655;
+  --color-coral: #E86F54;
+  --color-rose-tint: #F4C2CE;
+  --color-ink: #2A1620;
+  --color-ink-muted: #664952;
+  --color-line: #DFCBB0;
+
+  --font-display: "Amiri", Georgia, "Times New Roman", serif;
+  --font-sans: "Cairo", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-blush-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-blush-bg);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(201, 42, 87, 0.18);
+    color: var(--color-plum-deep);
+  }
+}
+
+/* Shimmering champagne-gold & berry title text */
+.text-gold-shimmer {
+  background: linear-gradient(
+    110deg,
+    #B67A1E 0%,
+    #E6B655 25%,
+    #FFF3C4 45%,
+    #D99B38 65%,
+    #B67A1E 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 4.5s linear infinite;
+}
+
+.text-berry-shimmer {
+  background: linear-gradient(
+    110deg,
+    #9D1D43 0%,
+    #C92A57 30%,
+    #F07D62 50%,
+    #C92A57 70%,
+    #9D1D43 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 5.5s linear infinite;
+}
+
+@keyframes goldShimmer {
+  to {
+    background-position: -220% center;
+  }
+}
+
+/* Bunting garland lively wind sway */
+@keyframes buntingSway {
+  0%, 100% {
+    transform: rotate(-3deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(3deg) translateY(5px);
+  }
+}
+
+.bunting-sway {
+  transform-origin: top center;
+  animation: buntingSway 3.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.bunting-sway-alt {
+  transform-origin: top center;
+  animation: buntingSway 4.1s ease-in-out 0.6s infinite reverse;
+  will-change: transform;
+}
+
+/* Floating silk balloons */
+@keyframes balloonBob {
+  0%, 100% {
+    transform: translateY(0px) translateX(-4px) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-34px) translateX(6px) rotate(6deg);
+  }
+}
+
+@keyframes balloonRise {
+  0% {
+    transform: translateY(24px) translateX(0) rotate(-6deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.94;
+  }
+  88% {
+    opacity: 0.88;
+  }
+  100% {
+    transform: translateY(-118vh) translateX(28px) rotate(8deg);
+    opacity: 0;
+  }
+}
+
+.balloon-bob {
+  animation: balloonBob 3.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.balloon-bob-slow {
+  animation: balloonBob 4.6s ease-in-out 0.9s infinite;
+  will-change: transform;
+}
+
+.balloon-rise {
+  animation: balloonRise linear infinite;
+  will-change: transform, opacity;
+}
+
+/* Twinkling decorative sparkles */
+@keyframes sparkleTwinkle {
+  0%, 100% {
+    transform: scale(0.6) rotate(0deg);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.15) rotate(18deg);
+    opacity: 1;
+  }
+}
+
+.sparkle-twinkle {
+  animation: sparkleTwinkle 2.8s ease-in-out infinite;
+}
+
+/* Gentle marquee ribbon (RTL seamless loop) */
+@keyframes marqueeRTL {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeRTL 26s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Candle flame flicker & glow */
+@keyframes flameFlicker {
+  0%, 100% {
+    transform: scale(1, 1) rotate(-2deg);
+    opacity: 0.95;
+  }
+  25% {
+    transform: scale(0.92, 1.12) rotate(3deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.06, 0.94) rotate(-1deg);
+    opacity: 0.9;
+  }
+  75% {
+    transform: scale(0.95, 1.08) rotate(2deg);
+    opacity: 1;
+  }
+}
+
+.candle-flame {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: flameFlicker 1.2s ease-in-out infinite;
+}
+
+@keyframes smokePuff {
+  0% {
+    transform: translateY(0) scale(0.6);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-28px) scale(2.2);
+    opacity: 0;
+  }
+}
+
+.candle-smoke {
+  animation: smokePuff 1.3s ease-out forwards;
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.08);
+  }
+}
+
+.glow-pulse {
+  animation: glowPulse 3.6s ease-in-out infinite;
+}
+
+/* Tactile festive CTA pulse */
+@keyframes ctaFloat {
+  0%, 100% {
+    transform: translateY(0);
+    box-shadow: 0 12px 32px rgba(201, 42, 87, 0.35), 0 0 0 0 rgba(217, 155, 56, 0.45);
+  }
+  50% {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px rgba(201, 42, 87, 0.42), 0 0 0 10px rgba(217, 155, 56, 0);
+  }
+}
+
+.cta-celebrate {
+  animation: ctaFloat 2.8s ease-in-out infinite;
+}
+
+/* Soft envelope curtain reveal */
+@keyframes coverExit {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.05);
+    pointer-events: none;
+  }
+}
+
+.cover-exit {
+  animation: coverExit 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Scroll reveal for polaroids & sections */
+.party-reveal {
+  opacity: 0;
+  transform: translateY(34px) scale(0.95);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.party-reveal.is-in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* 3D flip cards for "أسباب بنحبك" */
+.flip-scene {
+  perspective: 1000px;
+}
+
+.flip-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Washi tape strip texture */
+.washi-tape {
+  background: linear-gradient(
+    90deg,
+    rgba(243, 209, 133, 0.72),
+    rgba(244, 194, 206, 0.68)
+  );
+  backdrop-filter: blur(2px);
+  box-shadow: 0 2px 6px rgba(59, 21, 40, 0.08);
+}
+
+/* Polaroid realistic lifted shadow */
+.polaroid-card {
+  background: #FFFDFB;
+  transform: rotate(var(--tilt, 0deg));
+  box-shadow:
+    0 18px 42px -12px rgba(59, 21, 40, 0.16),
+    0 4px 12px rgba(59, 21, 40, 0.06);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+}
+
+.polaroid-card:hover {
+  transform: rotate(0deg) scale(1.025);
+  box-shadow:
+    0 26px 54px -14px rgba(59, 21, 40, 0.24),
+    0 8px 18px rgba(201, 42, 87, 0.1);
+}
+
+/* Soft entry for pop/toast & wish */
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.92);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.pop-in {
+  animation: popIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Lightbox fade */
+@keyframes fadeBackdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.lightbox-enter {
+  animation: fadeBackdrop 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Playful birthday kitten wiggle & floating heart stickers */
+@keyframes stickerWiggle {
+  0%, 100% {
+    transform: rotate(-3deg) translateY(0);
+  }
+  50% {
+    transform: rotate(3deg) translateY(-6px);
+  }
+}
+
+.sticker-wiggle {
+  animation: stickerWiggle 3.2s ease-in-out infinite;
+}
+
+@keyframes heartFloatUp {
+  0% {
+    transform: translateY(0) scale(0.8) rotate(-8deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-90px) scale(1.15) rotate(8deg);
+    opacity: 0;
+  }
+}
+
+.heart-float {
+  animation: heartFloatUp 2.6s ease-out forwards;
+}
+
+/* Pinterest party stickers — lively visible motion */
+@keyframes discoSpin {
+  0% {
+    transform: rotate(0deg) translateY(0px);
+  }
+  25% {
+    transform: rotate(90deg) translateY(-10px);
+  }
+  50% {
+    transform: rotate(180deg) translateY(0px);
+  }
+  75% {
+    transform: rotate(270deg) translateY(-10px);
+  }
+  100% {
+    transform: rotate(360deg) translateY(0px);
+  }
+}
+
+.disco-spin {
+  animation: discoSpin 8.5s linear infinite;
+  will-change: transform;
+  filter: drop-shadow(0 12px 24px rgba(59, 21, 40, 0.16));
+}
+
+@keyframes stickerFloat {
+  0%, 100% {
+    transform: translateY(0px) translateX(-4px) rotate(-10deg) scale(0.96);
+  }
+  50% {
+    transform: translateY(-28px) translateX(6px) rotate(10deg) scale(1.06);
+  }
+}
+
+.sticker-float {
+  animation: stickerFloat 3s ease-in-out infinite;
+  will-change: transform;
+  filter: drop-shadow(0 14px 24px rgba(59, 21, 40, 0.18));
+}
+
+.sticker-float-alt {
+  animation: stickerFloat 3.6s ease-in-out 0.6s infinite reverse;
+  will-change: transform;
+  filter: drop-shadow(0 14px 24px rgba(59, 21, 40, 0.18));
+}
+
+@keyframes stickerSway {
+  0%, 100% {
+    transform: rotate(-8deg) translateY(0px) scale(0.98);
+  }
+  50% {
+    transform: rotate(8deg) translateY(-18px) scale(1.05);
+  }
+}
+
+.sticker-sway {
+  transform-origin: bottom center;
+  animation: stickerSway 3.4s ease-in-out infinite;
+  will-change: transform;
+  filter: drop-shadow(0 14px 26px rgba(59, 21, 40, 0.2));
+}
+
+@keyframes stickerBloom {
+  0%, 100% {
+    transform: scale(0.94) rotate(-9deg) translateY(0);
+  }
+  50% {
+    transform: scale(1.12) rotate(9deg) translateY(-10px);
+  }
+}
+
+.sticker-bloom {
+  animation: stickerBloom 2.6s ease-in-out infinite;
+  will-change: transform;
+  filter: drop-shadow(0 10px 20px rgba(201, 42, 87, 0.18));
+}
+
+/* Hanging vintage phone pendulum swing */
+@keyframes phoneSwing {
+  0%, 100% {
+    transform: rotate(-7.5deg);
+  }
+  50% {
+    transform: rotate(7.5deg);
+  }
+}
+
+.phone-swing {
+  transform-origin: top center;
+  animation: phoneSwing 3.2s ease-in-out infinite;
+  will-change: transform;
+  filter: drop-shadow(12px 18px 24px rgba(91, 10, 20, 0.25));
+}
+
+/* Cute cartoon party popper recoil & fast energetic repeating pop */
+@keyframes popperPopLeft {
+  0%, 42%, 100% {
+    transform: rotate(0deg) scale(1) translateY(0);
+  }
+  50% {
+    transform: rotate(-11deg) scale(0.88, 0.9) translateY(10px);
+  }
+  62% {
+    transform: rotate(10deg) scale(1.16, 1.14) translateY(-18px);
+  }
+  74% {
+    transform: rotate(-5deg) scale(0.96) translateY(4px);
+  }
+  84% {
+    transform: rotate(4deg) scale(1.04) translateY(-6px);
+  }
+}
+
+@keyframes popperPopRight {
+  0%, 38%, 100% {
+    transform: rotate(0deg) scale(1) translateY(0);
+  }
+  48% {
+    transform: rotate(11deg) scale(0.88, 0.9) translateY(10px);
+  }
+  60% {
+    transform: rotate(-10deg) scale(1.16, 1.14) translateY(-18px);
+  }
+  72% {
+    transform: rotate(5deg) scale(0.96) translateY(4px);
+  }
+  82% {
+    transform: rotate(-4deg) scale(1.04) translateY(-6px);
+  }
+}
+
+.popper-idle-left {
+  transform-origin: bottom center;
+  animation: popperPopLeft 1.9s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+  will-change: transform;
+  filter: drop-shadow(0 12px 22px rgba(59, 21, 40, 0.2));
+}
+
+.popper-idle-right {
+  transform-origin: bottom right;
+  animation: popperPopRight 2.1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s infinite;
+  will-change: transform;
+  filter: drop-shadow(0 12px 22px rgba(59, 21, 40, 0.2));
+}
+
+@keyframes popperKick {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  25% {
+    transform: scale(0.82, 0.86) rotate(-12deg) translateY(10px);
+  }
+  58% {
+    transform: scale(1.24) rotate(10deg) translateY(-18px);
+  }
+  82% {
+    transform: scale(0.94) rotate(-4deg) translateY(3px);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.popper-kick {
+  animation: popperKick 0.52s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popperDotShoot {
+  0%, 40% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.3) rotate(0deg);
+  }
+  54% {
+    opacity: 1;
+    transform: translate(var(--dx, 32px), var(--dy, -36px)) scale(1.25) rotate(60deg);
+  }
+  92% {
+    opacity: 0.9;
+    transform: translate(calc(var(--dx, 32px) * 2.15), calc(var(--dy, -36px) * 1.45 + 34px)) scale(0.7) rotate(210deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--dx, 32px) * 2.3), calc(var(--dy, -36px) * 1.4 + 48px)) scale(0.3) rotate(240deg);
+  }
+}
+
+.popper-dot {
+  animation: popperDotShoot 1.9s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Continuous fluttering party confetti rain across every screen */
+@keyframes confettiDriftDown {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg) rotateY(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.95;
+  }
+  50% {
+    transform: translate3d(var(--drift, 28px), 52vh, 0) rotate(180deg) rotateY(180deg);
+    opacity: 0.92;
+  }
+  90% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(calc(var(--drift, 28px) * -0.6), 112vh, 0) rotate(360deg) rotateY(360deg);
+    opacity: 0;
+  }
+}
+
+.confetti-rain-piece {
+  position: fixed;
+  top: 0;
+  pointer-events: none;
+  animation: confettiDriftDown linear infinite;
+  will-change: transform, opacity;
+}
+
+/* Keep scroll smooth/reduced without freezing the requested live party decorations */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .party-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
